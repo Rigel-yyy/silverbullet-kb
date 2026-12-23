@@ -75,7 +75,7 @@ Exit 5 means the page changed after the read. Reread and reapply the requested c
 
 ## Scheduled maintainer
 
-This section applies only to a dedicated scheduled bot that the owner has explicitly configured as the KB maintainer, for example the Orca nightly bot. An interactive coding agent is never the maintainer: it stays read-first and uses Capture or Update only on explicit user invocation, even when it finds a page that looks stale or a lesson that looks valuable. The decision record is ADR 0002 in this repository.
+This section applies only to a dedicated scheduled bot that the owner has explicitly configured as the KB maintainer, for example the Orca nightly bot. An interactive coding agent is never the maintainer: it stays read-first and uses Capture or Update only on explicit user invocation, even when it finds a page that looks stale or a lesson that looks valuable. The decision records are ADR 0002 and ADR 0003 in this repository. The scheduled maintainer is strictly isolated to `Knowledge/` and must never read, search, distill into, or write `Read-Me/` (see `references/read-me-contract.md` for `Read-Me/`).
 
 The maintainer's authority comes from owner configuration, not a per-write invocation, and it uses the same contract as every other writer:
 

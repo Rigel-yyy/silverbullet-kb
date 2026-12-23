@@ -1,6 +1,6 @@
 # SilverBullet CLI and feedback reference
 
-This reference records the interfaces used by the `silverbullet-kb` protocol. The CLI operates on paths relative to the selected Space. Select a saved Space with `-s NAME`, or use the configured default when there is only one; never print or paste tokens.
+This reference records the interfaces used by the `silverbullet-kb` protocol across both isolated top-level roots (`Knowledge/` by default, and `Read-Me/` for explicit `Read-Me/` operations). The CLI operates on paths relative to the selected Space. Select a saved Space with `-s NAME`, or use the configured default when there is only one; never print or paste tokens.
 
 ## Capability inspection
 

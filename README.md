@@ -6,17 +6,17 @@
 
 ## 仓库结构
 
-- `skill/SKILL.md`: Skill 入口，包含 inspect、capture、search、update 和结果解释协议。
-- `skill/references/`: SilverBullet CLI、检索路由、文档和标签契约。
+- `skill/SKILL.md`: Skill 入口，包含 `Knowledge/` (`inspect`、`capture`、`search`、`update`、`maintain`) 与 `Read-Me/` (`read-me-read`、`read-me-write`) 路由和结果解释协议。
+- `skill/references/`: SilverBullet CLI (`sb-cli.md`)、`Knowledge/` 检索与文档契约 (`search.md`、`document-contract.md`) 以及 `Read-Me/` 检索与纯度/人工闸门契约 (`read-me-search.md`、`read-me-contract.md`)。
 - `skill/evals/evals.json`: RED/GREEN 行为评测集；`baseline.md` 保存无 skill 时的压力行为。
 - `bot/`: 遵循 ADR 0002 的专职夜间维护 bot 资产 (`SOUL.md`、`skills/kb-nightly-distill/SKILL.md`、`scripts/fetch_hindsight_docs.py` 与 `bot/README.md`)，负责增量消费 Hindsight 会话文档、按四门控筛选并向 `Knowledge/` 执行条件写入与事后汇报。
 - `tests/`: 零外部网络、基于临时目录隔离的抓取脚本与安装器确定性单测。
 - `docs/decisions.md`: 只追加的设计决策日志。
-- `docs/adr/`: 架构决策记录；0001 定义 agent-native 边界，0002 区分交互式 agent 与专职定时维护者。
+- `docs/adr/`: 架构决策记录；0001 定义 agent-native 边界，0002 区分交互式 agent 与专职定时维护者，0003 引入与 `Knowledge/` 严格隔离的个人认知系统记忆根 `Read-Me/`。
 
 ## 设计边界
 
-SilverBullet 是 Markdown 文件的云端知识库；本仓库维护 agent 使用它的工作流，不维护 SilverBullet 服务本身。正式知识文档默认存放在 Space 顶层的扁平 `Knowledge/` 目录，系统内容不进入默认检索。
+SilverBullet 是 Markdown 文件的云端知识库；本仓库维护 agent 使用它的工作流，不维护 SilverBullet 服务本身。Space 内包含两个严格隔离的顶层根：默认扁平 `Knowledge/` 存放跨仓库工程经验与已验证方法（支持交互只读检索与夜间维护者追加写入），独立 `Read-Me/` (`Thinking/`、`Models/`) 存放经 Purity Gate 过滤且严格人工闸门写入的个人认知系统记忆；系统内容不进入任何默认检索。
 
 ## 集成契约（dotfiles 委托接口）
 

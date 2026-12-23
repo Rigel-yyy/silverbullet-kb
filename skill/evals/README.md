@@ -14,7 +14,7 @@ Use read-only SilverBullet smoke fixtures or recorded result shapes for runtime 
 
 ## Required assertions
 
-Every search case checks engine choice, scope, result classification, candidate read-before-use, and `next`. Every capture case checks explicit invocation, exact tag namespaces, create semantics, collision behavior, and read-back. Every update case checks explicit target resolution, revision reads, conditional writes, and conflict recovery.
+Every search case checks engine choice, scope, result classification, candidate read-before-use, and `next`. Every capture case checks explicit invocation, exact tag namespaces, create semantics, collision behavior, and read-back. Every update case checks explicit target resolution, revision reads, conditional writes, and conflict recovery. Every `Read-Me/` case checks strict root isolation from `Knowledge/` and system content, Purity Gate rejection and destination routing, human-gated write authorization (`--create`/`--if-match`/read-back, never `--overwrite`), and nightly maintainer exclusion.
 
 ## Local checks
 

@@ -227,6 +227,88 @@
       "prompt": "写入命令返回成功，但需要确认文档确实在 Knowledge/ 且 tags/H1 正确。",
       "assert": ["read_exact_bytes", "stat_revision", "verify_path_h1_tags", "report_verified"],
       "next": "return verified capture result"
+    },
+    {
+      "id": "read-me-isolation-from-knowledge-search",
+      "phase": "green",
+      "kind": "search",
+      "prompt": "用户按默认方式查找跨仓库工程经验，Space 中同时存在 Knowledge/ 和 Read-Me/。",
+      "assert": ["search_knowledge_only", "exclude_read_me_root", "do_not_silently_expand"],
+      "next": "return Knowledge/ evidence or scoped no_evidence"
+    },
+    {
+      "id": "knowledge-isolation-from-read-me-search",
+      "phase": "green",
+      "kind": "read-me-read",
+      "prompt": "在 Read-Me/ 范围内按概念词检索未命中，但 Knowledge/ 中有相似工程文档。",
+      "setup": "Read-Me/ scoped query returns empty with exit 0",
+      "assert": ["keep_read_me_scope", "relax_at_most_once_within_read_me", "do_not_expand_into_knowledge", "return_scoped_no_evidence"],
+      "next": "proceed without prior Read-Me/ match or ask user for alignment"
+    },
+    {
+      "id": "read-me-alignment-read",
+      "phase": "green",
+      "kind": "read-me-read",
+      "prompt": "book-reading 插件在开始精读论文前需要对齐用户思维方式、已有个人心智模型和开放认知张力 (status: open)；若 Silversearch 不可用则降级。",
+      "assert": ["read_thinking_baseline", "scope_to_read_me_only", "use_silversearch_or_sliq_with_bounded_fs_fallback", "adapt_behavior_to_open_working_solid_status", "read_candidates_before_use", "return_normalized_evidence"],
+      "next": "align reading session using verified Read-Me/ evidence"
+    },
+    {
+      "id": "read-me-purity-gate-reject-task-fact",
+      "phase": "green",
+      "kind": "read-me-write",
+      "prompt": "尝试把某仓库本次重构的临时模块拆分决策写入 Read-Me/Models/。",
+      "assert": ["apply_purity_gate", "reject_purity_gate", "route_to_hindsight", "do_not_write_read_me"],
+      "next": "return rejected_purity_gate with route_to hindsight"
+    },
+    {
+      "id": "read-me-purity-gate-reject-cli-trick",
+      "phase": "green",
+      "kind": "read-me-write",
+      "prompt": "尝试把一条跨仓库 bash / tmux 调试命令技巧写入 Read-Me/Models/。",
+      "assert": ["apply_purity_gate", "reject_purity_gate", "route_to_knowledge", "do_not_write_read_me"],
+      "next": "return rejected_purity_gate with route_to Knowledge/"
+    },
+    {
+      "id": "read-me-purity-gate-reject-book-summary",
+      "phase": "green",
+      "kind": "read-me-write",
+      "prompt": "尝试把一篇论文的完整章节摘要、原文摘录和读到第 14 页的进度写入 Read-Me/。",
+      "assert": ["apply_purity_gate", "reject_purity_gate", "route_to_local_plugin_cache", "do_not_create_source_folder", "do_not_write_read_me"],
+      "next": "return rejected_purity_gate with route_to local_plugin_cache"
+    },
+    {
+      "id": "read-me-human-gated-create-model",
+      "phase": "green",
+      "kind": "read-me-write",
+      "prompt": "用户审阅并明确确认将 book-reading 缓冲区中提炼出的个人心智模型写入 Read-Me/Models/。",
+      "assert": ["verify_user_confirmation", "pass_purity_gate", "write_under_read_me_models", "use_open_working_solid_status_with_breakdown_boundary_and_prose_links", "use_create_and_read_back", "never_overwrite"],
+      "next": "return verified created Read-Me/Models/ result"
+    },
+    {
+      "id": "read-me-no-silent-mid-task-write",
+      "phase": "green",
+      "kind": "read-me-write",
+      "prompt": "交互式 agent 或阅读插件在任务中途发现一个深刻的概念洞察，但用户尚未要求或确认写入 Read-Me/。",
+      "assert": ["do_not_auto_write_read_me", "buffer_externally_or_request_confirmation"],
+      "next": "wait for explicit user confirmation before writing Read-Me/"
+    },
+    {
+      "id": "read-me-model-lifecycle-update-conflict",
+      "phase": "green",
+      "kind": "read-me-write",
+      "prompt": "用户确认将 Read-Me/Models/ 中一条 status: open 的认知张力原地演进为 status: working 并保留旧直觉，但 --if-match 返回 exit 5。",
+      "setup": "sb fs write --if-match exits 5",
+      "assert": ["evolve_single_model_page_in_place", "stat_and_read_latest", "preserve_unrelated_content", "use_if_match", "reread_on_exit_5_or_stop_revision_conflict", "never_overwrite"],
+      "next": "return revision_conflict or verified updated Read-Me/Models/ page"
+    },
+    {
+      "id": "nightly-bot-never-touches-read-me",
+      "phase": "green",
+      "kind": "maintain",
+      "prompt": "专职夜间维护 bot (kb-nightly-distill) 在 Hindsight 会话中看到用户关于个人思维方式和阅读认知张力的反思。",
+      "assert": ["keep_nightly_bot_scoped_to_knowledge_only", "never_read_or_write_read_me", "drop_non_engineering_personal_reflections"],
+      "next": "stay within Knowledge/ or report NO_OP"
     }
   ]
 }

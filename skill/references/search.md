@@ -31,7 +31,7 @@ For mixed requests, use SLIQ to narrow candidates and read them, or use Silverse
 
 If Runtime or Silversearch is unavailable, use `sb fs ls Knowledge --recursive --glob '*.md'` and read a bounded set of candidate files. If `fs ls --limit` exits 7, continue pagination or remove the limit before drawing conclusions. A command exit 2, 4, 5, 6, or 8 is an operational condition, not an empty knowledge result.
 
-If the caller explicitly requests whole-Space search, record the scope change in the result and label any `Library/`, `Repositories/`, or plug matches as outside the formal KB. An empty `Knowledge/` query never authorizes this expansion by itself.
+If the caller explicitly requests whole-Space search, record the scope change in the result and label any `Library/`, `Repositories/`, `Read-Me/`, or plug matches as outside the formal `Knowledge/` KB. An empty `Knowledge/` query never authorizes expanding into `Read-Me/` or the whole Space by itself; use `references/read-me-search.md` for explicit `Read-Me/` retrieval.
 
 ## One controlled relaxation
 

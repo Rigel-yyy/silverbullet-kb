@@ -4,6 +4,8 @@ Status: proposed
 
 Extends: [ADR 0001](0001-agent-native-kb-boundaries.md)
 
+Extended by: [ADR 0003](0003-read-me-personal-system-memory.md), which adds the isolated `Read-Me/` root and confirms that the scheduled maintainer remains strictly scoped to `Knowledge/`.
+
 ## Context
 
 ADR 0001 made every KB write an explicit, user-invoked operation and rejected automatic value scoring because it would move the user's value decision into hidden policy. That remains the right rule for coding agents working on a task: a mid-task write would bypass the user and pollute `Knowledge/` with unreviewed state. The KB is now also the single source of truth for cross-repo engineering mental models and verified bash, external-tool, and debugging methods, and keeping that corpus current by hand does not scale. The owner wants a dedicated Orca nightly bot to distill new experience into `Knowledge/` on a schedule and report what changed afterward, without weakening the guarantees ADR 0001 gives to human edits.

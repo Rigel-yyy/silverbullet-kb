@@ -25,3 +25,11 @@
 3. **防覆盖人类编辑**：维护者只做追加式合并，不整页替换、不删改人工内容、不改路径；revision 冲突时跳过该页并在报告中记录 `revision_conflict`。
 4. **事后汇报**：每次运行输出创建页、合并 diff、跳过的冲突与错误；无变更时显式报告 no-op。人类 on-the-loop，不设事前审批队列。
 5. **触发意识**：Skill description 覆盖跨仓库工程心智模型、通用原则与已验证的 bash/外部工具/调试手法检索，用户未提 SilverBullet 时也应路由到本 skill。
+
+## v3 (2026-12-23, Read-Me personal cognitive system memory)
+
+1. **双根隔离**：在同一 SilverBullet Space、Git 版本控制、Silversearch/SLIQ 与 `sb` CLI 基底上新增独立顶层根 `Read-Me/`，与默认扁平 `Knowledge/` 严格隔离；默认 `Knowledge/` 检索与夜间维护 bot (`kb-nightly-distill`) 严禁越界读写 `Read-Me/` (ADR 0003)。
+2. **两子目录单实体收敛**：以"能否改变 agent 对齐行为"为剃刀，将认知前沿收敛为模型的起始状态与失效边界而非独立目录，仅设 `Thinking/` (慢变元认知，无状态机) 与 `Models/` (个人心智模型与认知前沿合一，单文件原地演进 `open -> working -> solid`，含用户表述/桥接机制、失效边界/未解前沿、可选被推翻旧直觉、正文原生 `[[links]]` 与可选轻量溯源指针)，彻底消除跨目录双写漂移与类型化 YAML 关系负担。
+3. **纯度闸门 (Purity Gate)**：所有写入 `Read-Me/` 的候选必须通过"六个月后在完全不同任务中仍能帮助 agent 对齐用户思维、避免冗余解释或定位真实认知前沿"测试；瞬时项目事实进 Hindsight，工程 CLI/调试手法进 `Knowledge/`，原始 PDF/书摘/页码进度留在外部插件缓存或会话态。
+4. **严格人工闸门写入**：`Read-Me/` 不设定时维护者且禁止静默自动写入，仅允许用户显式调用或对外部缓冲区 (如 `book-reading`) 提炼出的候选增量明确确认后写入，沿用 `--create`、`--if-match` 与读回校验，严禁 `--overwrite`。
+5. **单 Skill 渐进披露**：沿用单一 `silverbullet-kb` skill 入口与 dotfiles 双软链契约，通过 `skill/references/read-me-contract.md` 与 `skill/references/read-me-search.md` 按需披露 `Read-Me/` 协议并复用 `skill/references/sb-cli.md`，避免常驻上下文膨胀与 dotfiles 迁移摩擦。

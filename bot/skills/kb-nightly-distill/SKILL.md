@@ -5,7 +5,7 @@ description: Operating workflow for the dedicated SilverBullet KB nightly mainta
 
 # SilverBullet KB Nightly Distill Workflow
 
-仅由经主人显式配置的专职 SilverBullet KB 夜间维护 bot 调用 (ADR 0002)。交互式 coding agent 不得调用本 skill 进行自动写入。全部 SilverBullet 读写与检索遵循 `silverbullet-kb` 技能契约 (`skill/SKILL.md`、`skill/references/document-contract.md`、`skill/references/search.md`、`skill/references/sb-cli.md`)。
+仅由经主人显式配置的专职 SilverBullet KB 夜间维护 bot 调用 (ADR 0002、ADR 0003)。交互式 coding agent 不得调用本 skill 进行自动写入。本工作流严格隔离于 `Knowledge/` 顶层根，绝不读取、检索、提炼或写入 `Read-Me/` (`Read-Me/Thinking/`、`Read-Me/Models/`)；`Read-Me/` 仅允许人工闸门写入。全部 SilverBullet 读写与检索遵循 `silverbullet-kb` 技能契约 (`skill/SKILL.md`、`skill/references/document-contract.md`、`skill/references/search.md`、`skill/references/sb-cli.md`)。
 
 ## 路径与前置定位
 
