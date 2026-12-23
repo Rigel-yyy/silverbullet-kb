@@ -28,6 +28,14 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
 SKILL_DIR = REPO_ROOT / "skill"
+SKILL_REQUIRED_FILES = (
+    SKILL_DIR / "SKILL.md",
+    SKILL_DIR / "references" / "document-contract.md",
+    SKILL_DIR / "references" / "sb-cli.md",
+    SKILL_DIR / "references" / "search.md",
+    SKILL_DIR / "references" / "read-me-contract.md",
+    SKILL_DIR / "references" / "read-me-search.md",
+)
 BOT_DIR = REPO_ROOT / "bot"
 BOT_SOUL_FILE = BOT_DIR / "SOUL.md"
 BOT_SKILL_NAME = "kb-nightly-distill"
@@ -67,11 +75,15 @@ def _link_state(link, target=SKILL_DIR):
     return "conflict" if link.exists() else "absent"
 
 
+def _skill_sources_present():
+    return [path for path in SKILL_REQUIRED_FILES if not path.is_file()]
+
+
 def verify():
     conflict = False
     reconcile = False
-    if not (SKILL_DIR / "SKILL.md").is_file():
-        print(f"[x] missing skill/SKILL.md in {SKILL_DIR}", file=sys.stderr)
+    for missing_src in _skill_sources_present():
+        print(f"[x] missing skill asset: {missing_src}", file=sys.stderr)
         reconcile = True
     for link in _skill_links():
         state = _link_state(link, SKILL_DIR)
@@ -93,11 +105,13 @@ def verify():
 
 
 def install():
-    if not (SKILL_DIR / "SKILL.md").is_file():
-        print(
-            f"[x] not a silverbullet-kb checkout: {SKILL_DIR / 'SKILL.md'} missing",
-            file=sys.stderr,
-        )
+    missing = _skill_sources_present()
+    if missing:
+        for path in missing:
+            print(
+                f"[x] not a complete silverbullet-kb checkout: {path} missing",
+                file=sys.stderr,
+            )
         return 1
     links = _skill_links()
     # Preflight every link before touching any: an occupied path that does

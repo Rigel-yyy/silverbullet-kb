@@ -2,7 +2,7 @@
 
 Status: proposed
 
-Extended by: [ADR 0002](0002-scheduled-maintainer-boundary.md), which adds a dedicated scheduled maintainer without changing the rules below for interactive agents.
+Extended by: [ADR 0002](0002-scheduled-maintainer-boundary.md), which adds a dedicated scheduled maintainer without changing the rules below for interactive agents, and [ADR 0003](0003-read-me-personal-system-memory.md), which adds the isolated `Read-Me/` personal cognitive system memory root alongside `Knowledge/`.
 
 ## Context
 

@@ -57,3 +57,18 @@ A document whose primary evidence comes from a systematic investigation, compari
 
 **Unknown type**:
 A user-explicitly supplied `type/<slug>` that is not yet present in the KB inventory. It may be written without changing the skill; an agent-inferred new type requires user confirmation.
+
+**Read-Me directory**:
+The second isolated top-level `Read-Me/` root in the same SilverBullet Space holding Personal Cognitive System Memory ("a README of the user"). It uses exactly two reader-centered subdirectories (`Thinking/`, `Models/`), stays strictly excluded from default `Knowledge/` retrieval and from any scheduled maintainer, and allows only human-gated writes.
+
+**Purity Gate**:
+The mandatory admission test for `Read-Me/`: an entry is admitted only if, six months from now in a completely different task, it still helps an agent align with how the user thinks, avoid redundant explanations, or locate the user's real conceptual frontier. Transient project facts route to Hindsight, operational CLI/debugging methods route to `Knowledge/`, and raw reading artifacts stay in external plugin caches or ephemeral session state.
+
+**Thinking page**:
+A slow-changing meta-cognition page under `Read-Me/Thinking/` capturing how the user enters and models new problems, preferred lenses, epistemic bar, alignment anti-patterns, and recurring cross-domain problem gravity.
+
+**Model page**:
+A single-file page under `Read-Me/Models/` that holds both a personal mental model and its conceptual frontier along one three-state lifecycle (`open -> working -> solid`). An `open` page captures an unresolved conceptual tension or pre-model gap; a `working` or `solid` page frames the model in the user's own grammar with its breakdown boundary / open edge, optional prior intuition overturned, natural-prose `[[links]]`, and optional lightweight provenance pointers.
+
+**Human-gated promotion**:
+The only permitted write path into `Read-Me/`: an explicit user invocation targeting `Read-Me/` or explicit user confirmation of distilled candidate deltas promoted from an external capability buffer (such as `book-reading`), executed with `--create` or `--if-match` and verified by read-back.

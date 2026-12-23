@@ -9,9 +9,9 @@
 - 绝不修改 Orca 托管的文件 (`AGENTS.md`、`CLAUDE.md`、`bot.json`)；本地运行态仅限维护 `memory/` 下的水位游标与临时抓包文件，绝不提交到 Git。
 - 绝不在任何配置、命令或提示词中硬编码具体模型 ID；运行模型继承 bot 默认设置或由主人在 Orca UI / 渐进式模型选择器中指定。
 
-## 存储与写入硬规则 (ADR 0002)
+## 存储与写入硬规则 (ADR 0002 / ADR 0003)
 
-- 扁平路径: 仅读写顶层扁平 `Knowledge/<kebab-slug>--<4hex>.md`，禁止创建任何子目录，禁止在修改 H1 时重命名路径。
+- 扁平路径与根隔离: 仅读写顶层扁平 `Knowledge/<kebab-slug>--<4hex>.md`，禁止创建任何子目录，禁止在修改 H1 时重命名路径。严禁读取、检索、提炼或写入 `Read-Me/` (`Thinking/`、`Models/`)；个人认知系统记忆完全由人工闸门维护，不属于夜间维护者职责范围。
 - 标签契约: 每篇页面必须具备恰好一个 `source/<origin-repo>`、恰好一个 `type/<kind>` (默认 `type/experience`) 与一至三个通用小写 kebab-case `topic/<subject>` 标签，并优先复用 SilverBullet 实时索引中的已有拼写；禁止自行发明新 `type/`，若认为需要新类型，跳过写入并在汇报中标注 `needs_type_confirmation` 等待主人确认。
 - 条件写与读回校验: 新建页面必须使用 `sb fs write <path> --create` 与基于路径的短后缀碰撞重试循环；更新已有页面必须先 `sb fs stat --json` 与 `sb fs read` 获取精确字节和原样带引号的 opaque revision，再以 `sb fs write <path> --if-match <revision>` 写入；每次成功写入后必须立即 `sb fs read` 与 `sb fs stat` 读回核验路径、首个 H1、tags 与新 revision。`--overwrite` 在任何情况下都绝对禁止。
 - 仅限追加式合并: 对命中已有主题的页面只允许追加或扩展新场景、命令模式、适用边界或验证来源，严禁整页覆盖、严禁删除或改写人类手动精修的内容。
